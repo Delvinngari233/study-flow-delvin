@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en" class="neon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NyotaDeck - Your Private Study Planner</title>
+    <meta name="description" content="NyotaDeck - your private study planner. Plan sessions, track progress, organize courses, and get AI-powered study help. Works offline or syncs to cloud." />
+    <meta name="theme-color" content="#070A18" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NyotaDeck" />
+    <link rel="canonical" href="https://delvinngari233.github.io/nyotadeck/" />
+    <meta property="og:title" content="NyotaDeck" />
+    <meta property="og:description" content="Your private study space. Plan, track, and learn with AI assistance." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://delvinngari233.github.io/nyotadeck/" />
+    <meta property="og:image" content="https://delvinngari233.github.io/nyotadeck/icon-512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NyotaDeck" />
+    <meta name="twitter:description" content="Your private study space. Plan, track, and learn with AI assistance." />
+    <meta name="twitter:image" content="https://delvinngari233.github.io/nyotadeck/icon-512.png" />
+    <!-- CSP handled by Vercel headers; meta tag removed for local dev script loading -->
+    <link rel="stylesheet" href="fonts/fonts.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="design-ref.css?v=10" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  </head>
+  <body>
+    <section class="auth-view hidden" id="authView" aria-labelledby="authTitle">
+      <div class="auth-card">
+        <div class="brand auth-brand">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <span>NyotaDeck</span>
+        </div>
+        <p class="eyebrow">YOUR PRIVATE STUDY SPACE</p>
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="auth-description">Sign in to access your courses, schedule, notes, and study progress.</p>
+        <form id="authForm">
+          <label class="hidden" id="authNameLabel">Full name<input id="authName" type="text" autocomplete="name" maxlength="60" /></label>
+          <label>Email<input id="authEmail" type="email" autocomplete="email" required /></label>
+          <label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required /></label>
+          <button class="primary-button auth-submit" id="authSubmit" type="submit">Sign in</button>
+        </form>
+        <div class="auth-actions">
+          <button class="text-button" id="authModeToggle" type="button">Create an account</button>
+          <button class="text-button" id="resetPasswordButton" type="button">Forgot password?</button>
+          <button class="text-button hidden" id="offlineModeButton" type="button">Continue in local mode</button>
+        </div>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <span>NyotaDeck</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="today">
+          <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>
+          <span>Today</span>
+        </button>
+        <button class="nav-item" data-view="planner">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span>Planner</span>
+        </button>
+        <button class="nav-item" data-view="progress" title="Progress" aria-label="Progress">
+          <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-7"/></svg>
+          <span>Progress</span>
+        </button>
+        <button class="nav-item" data-view="subjects">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/></svg>
+          <span>Courses & units</span>
+        </button>
+        <button class="nav-item" data-view="study">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Study</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item settings-btn" id="settingsButton" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14h-.2v-2.6h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <div class="profile" id="profileButton" role="button" tabindex="0" aria-label="Edit profile">
+          <div class="avatar">AK</div>
+          <div><strong>Alex Kim</strong><small>Student</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="date-switcher">
+          <button class="icon-button" id="previousDay" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="date-button" id="dateButton">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <span id="dateLabel"></span>
+          </button>
+          <button class="icon-button" id="nextDay" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <button class="primary-button" id="addSessionButton"><span>+</span> Add study session</button>
+      </header>
+
+      <section class="content" id="todayView">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="dayEyebrow">TUESDAY, OCTOBER 14</p>
+            <h1 id="greeting">Good morning, Alex</h1>
+          </div>
+          <div class="week-progress">
+            <div class="progress-ring" id="progressRing"><span id="progressPercent">62%</span></div>
+            <div><small>Weekly study goal</small><strong id="weeklyProgressLabel">0 of 19 hours</strong></div>
+          </div>
+        </div>
+
+        <div class="card onboarding-card hidden" id="onboardingCard">
+          <div class="card-heading"><h3>Get started</h3><span class="ai-badge">Setup</span></div>
+          <p class="onboarding-intro">A quick setup to make NyotaDeck useful today.</p>
+          <div id="onboardingSteps" class="onboarding-steps"></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="schedule-column">
+            <div class="section-heading">
+              <h2>Todayâ€™s schedule</h2>
+              <button class="text-button" id="viewPlannerButton">View week <span>â†’</span></button>
+            </div>
+            <div id="todaySchedule" class="session-list"></div>
+          </div>
+
+          <aside class="right-column">
+            <div class="card focus-card">
+              <div class="card-heading"><h3>Next up</h3><span class="live-dot"></span></div>
+              <div id="nextUp"></div>
+            </div>
+            <div class="card">
+              <div class="card-heading"><h3>Courses & units</h3><button class="icon-button small" id="openSubjectsButton" aria-label="Manage courses and units">â€¢â€¢â€¢</button></div>
+              <div id="subjectSummary" class="subject-summary"></div>
+            </div>
+            <div class="card" id="reviewSuggestionsCard">
+              <div class="card-heading"><h3>Review suggestions</h3><span class="ai-badge">Smart</span></div>
+              <div id="reviewSuggestions" class="review-suggestions"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content hidden" id="plannerView">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR PLAN</p><h1>Weekly planner</h1></div>
+          <button class="secondary-button" id="generatePlanButton"><svg viewBox="0 0 24 24"><path d="m12 3 1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg><span id="planButtonText">Set availability & plan study</span></button>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+      </section>
+
+      <section class="content hidden" id="progressView">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR ACTIVITY</p><h1>Study progress</h1></div>
+          <button class="secondary-button" id="progressTodayButton">Today</button>
+        </div>
+        <div class="streak-grid">
+          <article class="card streak-card">
+            <span class="streak-icon" aria-hidden="true">ðŸ”¥</span>
+            <div><p class="eyebrow">CURRENT STREAK</p><strong id="currentStreak">0 days</strong><small id="currentStreakHint">Complete a study session to begin.</small></div>
+          </article>
+          <article class="card streak-card">
+            <span class="streak-icon best-streak-icon" aria-hidden="true">âœ¦</span>
+            <div><p class="eyebrow">BEST STREAK</p><strong id="bestStreak">0 days</strong><small>Consecutive days with completed study.</small></div>
+          </article>
+        </div>
+        <div class="progress-layout">
+          <section class="card progress-calendar-card">
+            <div class="card-heading progress-calendar-heading">
+              <button class="icon-button" id="previousProgressMonth" aria-label="Previous month">â€¹</button>
+              <h2 id="progressMonthLabel"></h2>
+              <button class="icon-button" id="nextProgressMonth" aria-label="Next month">â€º</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="calendar-grid" id="progressCalendar" role="group" aria-label="Study activity calendar"></div>
+            <p class="calendar-legend"><span></span> Completed study activity</p>
+            <div class="progress-day-detail">
+              <div><h3 id="progressSelectedDate"></h3><p id="progressSelectedSummary"></p></div>
+              <button class="text-button" id="viewProgressDayButton">View day <span>â†’</span></button>
+              <ul id="progressDayTopics"></ul>
+            </div>
+          </section>
+          <section class="card progress-chart-card">
+            <div class="progress-chart-heading">
+              <div><p class="eyebrow">DAILY ACTIVITY</p><h2 id="progressChartTitle">This week</h2></div>
+              <div class="progress-period-tabs" role="group" aria-label="Chart period">
+                <button class="progress-tab active" data-progress-period="week">Week</button>
+                <button class="progress-tab" data-progress-period="month">Month</button>
+                <button class="progress-tab" data-progress-period="year">Year</button>
+              </div>
+            </div>
+            <div class="progress-metric-tabs" role="group" aria-label="Progress metric">
+              <button class="progress-tab active" data-progress-metric="minutes">Study time</button>
+              <button class="progress-tab" data-progress-metric="topics">Topics covered</button>
+              <button class="progress-tab" data-progress-metric="pages">Pages read</button>
+              <button class="progress-tab" data-progress-metric="chapters">Chapters covered</button>
+            </div>
+            <div class="progress-total"><strong id="progressRangeTotal">0h</strong><span id="progressRangeSummary">0 active days</span></div>
+            <div class="progress-chart-scroll">
+              <div class="progress-chart" id="progressChart" role="group" aria-label="Daily study progress"></div>
+            </div>
+            <p class="progress-chart-note">Only completed study sessions count. Select a bar or calendar day to see its topics.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="content hidden" id="subjectsView">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR COURSEWORK</p><h1>Courses & units</h1></div>
+          <button class="primary-button" id="addSubjectButton"><span>+</span> Add course or unit</button>
+        </div>
+        <div class="subject-grid" id="subjectGrid"></div>
+      </section>
+
+      <section class="content hidden" id="studyView">
+        <div class="page-heading">
+          <div><p class="eyebrow">FOCUS SPACE</p><h1>Study session</h1></div>
+        </div>
+        <div class="study-layout">
+          <div class="focus-panel">
+            <div class="persona-row">
+              <button class="persona-card selected" data-persona="coach">
+                <span class="persona-avatar coach-avatar">C</span>
+                <span><strong>Coach</strong><small>Guided & encouraging</small></span>
+              </button>
+              <button class="persona-card" data-persona="tutor">
+                <span class="persona-avatar tutor-avatar">T</span>
+                <span><strong>Tutor</strong><small>Clear & structured</small></span>
+              </button>
+              <button class="persona-card" data-persona="quiet">
+                <span class="persona-avatar quiet-avatar">Q</span>
+                <span><strong>Quiet</strong><small>Minimal distractions</small></span>
+              </button>
+            </div>
+
+            <div class="timer-card">
+              <div class="timer-unit-select">
+                <label>Studying
+                  <select id="studySubject"></select>
+                </label>
+                <label>Session length
+                  <select id="timerPreset">
+                    <option value="25">25 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60" selected>60 minutes</option>
+                    <option value="90">90 minutes</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </label>
+                <label id="customTimerLabel" class="hidden">Minutes
+                  <input id="customTimerMinutes" type="number" min="1" max="240" value="30" />
+                </label>
+              </div>
+              <div class="timer-dial">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="timer-track" cx="60" cy="60" r="54"></circle>
+                  <circle class="timer-progress" id="timerProgress" cx="60" cy="60" r="54"></circle>
+                </svg>
+                <div class="timer-time" id="timerTime">60:00</div>
+              </div>
+              <div class="timer-controls">
+                <button class="secondary-button" id="resetTimer">Reset</button>
+                <button class="primary-button" id="toggleTimer"><span id="timerButtonIcon">â–¶</span><span id="timerButtonText">Start focus</span></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="study-sidebar">
+            <div class="card study-plan-card">
+              <div class="card-heading"><h3>Todayâ€™s focus</h3><span class="live-dot"></span></div>
+              <div id="studyFocusContent"></div>
+            </div>
+            <div class="card study-notes-card">
+              <div class="card-heading"><h3>Unit notes</h3></div>
+              <div id="studyNotesList"></div>
+              <label class="upload-button" for="studyNoteUpload">+ Upload notes</label>
+              <input class="hidden" type="file" id="studyNoteUpload" accept=".txt,.md,.pdf,.doc,.docx,.ppt,.pptx,.jpg,.png" multiple />
+            </div>
+            <section class="card study-ai-card" aria-labelledby="studyAIHeading">
+              <div class="card-heading"><h3 id="studyAIHeading">NyotaDeck AI tutor</h3><span class="ai-badge">AI</span></div>
+              <p class="ai-privacy-note">Uses the selected course and focus topic only. Add any note excerpt you want help with to your message.</p>
+              <label class="ai-mode-label" for="aiStudyMode">Help me</label>
+              <select id="aiStudyMode" class="ai-mode-select">
+                <option value="explain">Understand a concept</option>
+                <option value="quiz">Quiz me</option>
+                <option value="flashcards">Make flashcards</option>
+                <option value="generate_tasks">Generate study tasks</option>
+                <option value="study_plan">Plan my study time</option>
+              </select>
+              <div id="aiTaskDifficultyControl" class="ai-task-difficulty hidden">
+                <label class="ai-mode-label" for="aiTaskDifficulty">Task difficulty</label>
+                <select id="aiTaskDifficulty" class="ai-mode-select">
+                  <option value="simple">Simple</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="complex">Complex</option>
+                </select>
+              </div>
+              <div class="ai-chat-messages" id="aiChatMessages" role="log" aria-live="polite">
+                <div class="ai-message assistant">Hi! Pick a course and tell me what youâ€™re working on. Iâ€™ll help you learn it step by step.</div>
+              </div>
+              <p class="ai-status" id="aiTutorStatus" role="status"></p>
+              <form class="ai-chat-form" id="aiChatForm">
+                <label class="hidden" for="aiPrompt">Your study question</label>
+                <textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="Ask a question or describe what you want to practice..." required></textarea>
+                <button class="primary-button" id="askAIButton" type="submit">Ask NyotaDeck AI</button>
+              </form>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="availabilityModalBackdrop">
+      <div class="modal availability-modal" role="dialog" aria-modal="true" aria-labelledby="availabilityModalTitle">
+        <div class="modal-header">
+          <div><p class="eyebrow">PERSONALIZED PLANNER</p><h2 id="availabilityModalTitle">When are you available to study?</h2></div>
+          <button class="icon-button" id="closeAvailabilityModal" aria-label="Close availability">X</button>
+        </div>
+        <p class="availability-intro">Choose the days and time windows that work for you. Weâ€™ll save one plan for this week and avoid replacing it unless you ask.</p>
+        <form id="availabilityForm">
+          <div class="availability-list">
+            <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="1" /><span>Monday</span></label><input type="time" data-availability-start="1" value="16:00" aria-label="Monday availability starts" disabled /><input type="time" data-availability-end="1" value="20:00" aria-label="Monday availability ends" disabled /></div>
+            <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="2" /><span>Tuesday</span></label><input type="time" data-availability-start="2" value="16:00" aria-label="Tuesday availability starts" disabled /><input type="time" data-availability-end="2" value="20:00" aria-label="Tuesday availability ends" disabled /></div>
+            <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="3" /><span>Wednesday</span></label><input type="time" data-availability-start="3" value="16:00" aria-label="Wednesday availability starts" disabled /><input type="time" data-availability-end="3" value="20:00" aria-label="Wednesday availability ends" disabled /></div>
+            <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="4" /><span>Thursday</span></label><input type="time" data-availability-start="4" value="16:00" aria-label="Thursday availability starts" disabled /><input type="time" data-availability-end="4" value="20:00" aria-label="Thursday availability ends" disabled /></div>
+            <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="5" /><span>Friday</span></label><input type="time" data-availability-start="5" value="16:00" aria-label="Friday availability starts" disabled /><input type="time" data-availability-end="5" value="20:00" aria-label="Friday availability ends" disabled /></div>
+            <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="6" /><span>Saturday</span></label><input type="time" data-availability-start="6" value="10:00" aria-label="Saturday availability starts" disabled /><input type="time" data-availability-end="6" value="14:00" aria-label="Saturday availability ends" disabled /></div>
+            <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="7" /><span>Sunday</span></label><input type="time" data-availability-start="7" value="10:00" aria-label="Sunday availability starts" disabled /><input type="time" data-availability-end="7" value="14:00" aria-label="Sunday availability ends" disabled /></div>
+          </div>
+          <label class="availability-duration">Study block length
+            <select id="availabilitySessionLength">
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">1 hour 30 minutes</option>
+              <option value="120">2 hours</option>
+            </select>
+          </label>
+          <p class="availability-goal" id="availabilityGoal"></p>
+          <p class="availability-status" id="availabilityStatus" role="status" aria-live="polite"></p>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelAvailabilityModal">Cancel</button><button type="button" class="secondary-button hidden" id="replacePlanButton">Replace saved plan</button><button type="submit" class="primary-button" id="saveAvailabilityButton">Generate saved plan</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div><p class="eyebrow" id="modalEyebrow">STUDY SESSION</p><h2 id="modalTitle">Add study session</h2></div>
+          <button class="icon-button" id="closeModal" aria-label="Close">Ã—</button>
+        </div>
+        <form id="sessionForm">
+          <input type="hidden" id="sessionId" />
+          <div class="form-row">
+            <label>Subject<select id="sessionSubject" required></select></label>
+            <label>Duration<select id="sessionDuration" required><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>1 hour</option><option value="75">1 hour 15 minutes</option><option value="90">1 hour 30 minutes</option><option value="105">1 hour 45 minutes</option><option value="120">2 hours</option></select></label>
+          </div>
+          <div class="form-row">
+            <label>Date<input type="date" id="sessionDate" required /></label>
+            <label>Start time<input type="time" id="sessionTime" required /></label>
+          </div>
+          <div class="form-row">
+            <label>Pages read<input type="number" id="sessionPagesRead" min="0" max="1000000" step="1" value="0" /></label>
+            <label>Chapters covered<input type="number" id="sessionChaptersCovered" min="0" max="1000" step="0.5" value="0" /></label>
+          </div>
+          <p class="progress-input-note">Enter what you actually read or covered; these totals count after you mark the session complete.</p>
+          <label>What should you study?<input type="text" id="sessionTopic" placeholder="e.g. Chapter 4 â€” Integration by parts" required /></label>
+          <label>Notes<textarea id="sessionNotes" rows="3" placeholder="Add an assignment, chapter, or anything you need to remember"></textarea></label>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button" id="saveSessionButton">Save session</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="subjectModalBackdrop">
+      <div class="modal small-modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div><p class="eyebrow">COURSEWORK</p><h2>Add course or unit</h2></div>
+          <button class="icon-button" id="closeSubjectModal" aria-label="Close">X</button>
+        </div>
+        <form id="subjectForm">
+          <input type="hidden" id="subjectId" />
+          <label>Course or unit name<input type="text" id="subjectName" placeholder="e.g. Calculus" required /></label>
+          <label>Course code<input type="text" id="subjectCourse" placeholder="e.g. MATH 201" /></label>
+          <label>Color
+            <div class="color-options" id="colorOptions">
+              <button type="button" class="color-option selected" data-color="#6659d9" style="--swatch:#6659d9"></button>
+              <button type="button" class="color-option" data-color="#ec9a62" style="--swatch:#ec9a62"></button>
+              <button type="button" class="color-option" data-color="#50a68d" style="--swatch:#50a68d"></button>
+              <button type="button" class="color-option" data-color="#d87183" style="--swatch:#d87183"></button>
+              <button type="button" class="color-option" data-color="#4d8ec9" style="--swatch:#4d8ec9"></button>
+            </div>
+          </label>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelSubjectModal">Cancel</button><button type="submit" class="primary-button">Save subject</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settingsModalBackdrop">
+      <div class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="modal-header">
+          <div><p class="eyebrow">PREFERENCES</p><h2 id="settingsModalTitle">Settings</h2></div>
+          <button class="icon-button" id="closeSettingsModal" aria-label="Close settings">X</button>
+        </div>
+        <form id="settingsForm">
+          <label>Weekly study goal (hours)<input type="number" id="weeklyGoalHours" min="1" max="168" step="0.5" required /></label>
+          <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Appearance</legend>
+            <label>Theme
+              <select id="themeSelect" style="height:38px; border:1px solid #dfe1e7; border-radius:7px; background:white; color:var(--ink); padding:0 9px; width:100%;">
+                <option value="system">System default</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+            <label style="margin-top:12px;">Accent color
+              <div class="color-options" id="accentColorOptions" style="display:flex; gap:9px; margin-top:7px; flex-wrap:wrap;"></div>
+              <input type="color" id="customAccentColor" class="hidden" style="width:36px; height:36px; border:none; border-radius:50%; cursor:pointer;" />
+            </label>
+          </fieldset>
+          <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Cloud Storage</legend>
+            <div id="storageInfo" style="margin-bottom:12px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                <div style="flex:1; height:6px; background:var(--line); border-radius:3px; overflow:hidden;">
+                  <div id="storageBar" style="height:100%; width:0%; background:var(--primary); transition:width .3s;"></div>
+                </div>
+                <span id="storageText" style="font-size:12px; color:var(--muted); min-width:80px; text-align:right;">0 B / 100 MB</span>
+              </div>
+              <p style="margin:0; font-size:11px; color:var(--muted);">Files are stored in your private Supabase bucket. 100 MB per file limit.</p>
+            </div>
+            <div id="storageFiles" style="max-height:200px; overflow-y:auto; border:1px solid var(--line); border-radius:7px; background:var(--canvas);">
+              <div id="storageFilesEmpty" style="padding:16px; text-align:center; color:var(--muted); font-size:12px;">No files uploaded yet</div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+              <button type="button" class="secondary-button" id="refreshStorageBtn" style="flex:1;">Refresh</button>
+              <button type="button" class="secondary-button" id="clearStorageBtn" style="flex:1; color:#b94a58; border-color:#fecdd3;">Clear All Cloud Files</button>
+            </div>
+          </fieldset>
+          <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Encryption & Security</legend>
+            <div id="encryptionStatus" style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px;">
+              <span id="encryptionIcon" style="font-size:16px;">ðŸ”’</span>
+              <span id="encryptionText" style="color:var(--primary); font-weight:600;">End-to-end encryption active</span>
+              <span style="flex:1;"></span>
+              <span style="font-size:10px; color:var(--muted);">AES-256-GCM</span>
+            </div>
+            <p style="margin:0 0 12px; font-size:11px; color:var(--muted);">Your data is encrypted in this browser before syncing to cloud. Neither Supabase nor anyone else can read it without your device.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="secondary-button" id="rotateKeyBtn" style="flex:1;">Rotate Encryption Key</button>
+              <button type="button" class="secondary-button" id="exportKeyBtn" style="flex:1;">Export Key (Backup)</button>
+            </div>
+          </fieldset>
+          <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Notifications</legend>
+            <label style="display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink);">
+              <input type="checkbox" id="studyRemindersEnabled" style="width:16px; height:16px;" />
+              Enable study reminders
+            </label>
+            <label style="margin-top:10px;">Remind me before session (minutes)
+              <input type="number" id="reminderMinutes" min="1" max="180" step="1" value="15" />
+            </label>
+            <p id="reminderStatusText" style="margin:8px 0 0; font-size:11px; color:var(--muted);">Get a reminder before your next planned study session.</p>
+          </fieldset>
+          <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Mobile app</legend>
+            <p id="installAppStatusText" style="margin:0 0 8px; font-size:12px; color:var(--muted);">Install NyotaDeck on your phone or desktop for a full-screen app experience.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="secondary-button" id="installAppBtn" style="flex:1;" disabled>Install app</button>
+            </div>
+            <p style="margin:8px 0 0; font-size:11px; color:var(--muted);">On iPhone/iPad: tap Share, then "Add to Home Screen".</p>
+          </fieldset>
+          <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Data</legend>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="secondary-button" id="exportDataBtn" style="flex:1;">Export backup (JSON)</button>
+              <button type="button" class="secondary-button" id="importDataBtn" style="flex:1;">Import backup</button>
+              <input type="file" id="importDataInput" accept="application/json,.json" class="hidden" />
+            </div>
+            <p style="margin:8px 0 0; font-size:11px; color:var(--muted);">Export includes your courses, sessions, notes, and settings.</p>
+          </fieldset>
+          <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Account</legend>
+            <div class="modal-actions" style="justify-content:flex-start; gap:8px; margin-top:0;">
+              <button type="button" class="secondary-button hidden" id="signOutButton">Sign out</button>
+            </div>
+          </fieldset>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelSettingsModal">Cancel</button><button type="submit" class="primary-button">Save changes</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="profileModalBackdrop">
+      <div class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+        <div class="modal-header">
+          <div><p class="eyebrow">PROFILE</p><h2 id="profileModalTitle">Edit profile</h2></div>
+          <button class="icon-button" id="closeProfileModal" aria-label="Close profile">X</button>
+        </div>
+        <form id="profileForm">
+          <label>Full name<input type="text" id="profileName" autocomplete="name" maxlength="60" required /></label>
+          <label>Description<input type="text" id="profileRole" maxlength="60" placeholder="e.g. Student" /></label>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelProfileModal">Cancel</button><button type="submit" class="primary-button">Save changes</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="noteModalBackdrop">
+      <div class="modal small-modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div><p class="eyebrow">UNIT NOTE</p><h2 id="noteModalTitle">Note</h2></div>
+          <button class="icon-button" id="closeNoteModal" aria-label="Close note">X</button>
+        </div>
+        <pre class="note-preview" id="noteModalContent"></pre>
+        <div class="modal-actions"><button class="secondary-button hidden" id="downloadNoteButton" type="button">Download original</button></div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <button class="local-mode-chip hidden" id="localModeChip" type="button" title="Cloud sync is offline. Click to try reconnecting.">Local mode â€” retry cloud sync</button>
+    <script src="supabase-js.js?v=12"></script>
+    <script src="supabase-config.js"></script>
+    <script src="studyflow-utils.js"></script>
+    <script src="app.js?v=14"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
