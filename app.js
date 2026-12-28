@@ -507,7 +507,7 @@ function renderReviewSuggestions() {
         if (mode) mode.value = "quiz";
         if (prompt) prompt.value = `Quiz me on: ${topic}`;
         updateStudyTaskControls();
-        showToast("Review prompt ready - press Ask NyotaDeck AI.");
+        showToast("Review prompt ready - press Ask Study Flow AI.");
       } else {
         openSessionModal();
       }
@@ -992,7 +992,7 @@ function renderStudyAI(resetConversation = false) {
     aiSubjectId = subjectId;
     document.getElementById("aiChatMessages").replaceChildren();
     const course = subject ? `${subject.course ? `${subject.course} — ` : ""}${subject.name}` : "your studies";
-    appendAIMessage("assistant", `Hi! I'm your NyotaDeck tutor for ${course}. Ask a question or choose a practice mode, and I'll guide you step by step.`);
+    appendAIMessage("assistant", `Hi! I'm your Study Flow tutor for ${course}. Ask a question or choose a practice mode, and I'll guide you step by step.`);
   }
 
   updateStudyTaskControls();
@@ -1006,14 +1006,14 @@ function renderStudyAI(resetConversation = false) {
   status.textContent = available
     ? "Ready. Your messages include this course and focus topic, not your uploaded notes."
     : cloudEnabled
-      ? "Sign in to use your NyotaDeck AI tutor."
+      ? "Sign in to use your Study Flow AI tutor."
       : "Connect Supabase and sign in to enable the AI tutor.";
 }
 
 function updateStudyTaskControls() {
   const generatingTasks = document.getElementById("aiStudyMode").value === "generate_tasks";
   document.getElementById("aiTaskDifficultyControl").classList.toggle("hidden", !generatingTasks);
-  document.getElementById("askAIButton").textContent = generatingTasks ? "Generate study tasks" : "Ask NyotaDeck AI";
+  document.getElementById("askAIButton").textContent = generatingTasks ? "Generate study tasks" : "Ask Study Flow AI";
   document.getElementById("aiPrompt").placeholder = generatingTasks
     ? "Describe the topic and what you want to practice..."
     : "Ask a question or describe what you want to practice...";
@@ -1498,7 +1498,7 @@ function syncInstallUi() {
   if (isStandaloneMode()) {
     btn.disabled = true;
     btn.textContent = "App installed";
-    status.textContent = "NyotaDeck is installed and running as an app.";
+    status.textContent = "Study Flow is installed and running as an app.";
     return;
   }
   const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1527,7 +1527,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
 
 window.addEventListener("appinstalled", () => {
   deferredInstallPrompt = null;
-  showToast("NyotaDeck installed");
+  showToast("Study Flow installed");
   syncInstallUi();
 });
 
@@ -2022,7 +2022,7 @@ document.getElementById("importDataInput")?.addEventListener("change", async (e)
     const parsed = JSON.parse(text);
     const incoming = parsed?.data && Array.isArray(parsed.data.subjects) ? parsed.data : parsed;
     if (!incoming || !Array.isArray(incoming.subjects) || !Array.isArray(incoming.sessions)) throw new Error("Invalid backup file");
-    const ok = confirm("Import this backup? This will replace your current local NyotaDeck data on this device.");
+    const ok = confirm("Import this backup? This will replace your current local Study Flow data on this device.");
     if (!ok) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(incoming));
     data = loadData();

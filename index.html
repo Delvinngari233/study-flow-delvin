@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NyotaDeck - Your Private Study Planner</title>
-    <meta name="description" content="NyotaDeck - your private study planner. Plan sessions, track progress, organize courses, and get AI-powered study help. Works offline or syncs to cloud." />
+    <title>Study Flow - Your Private Study Planner</title>
+    <meta name="description" content="Study Flow - your private study planner. Plan sessions, track progress, organize courses, and get AI-powered study help. Works offline or syncs to cloud." />
     <meta name="theme-color" content="#070A18" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="NyotaDeck" />
-    <link rel="canonical" href="https://delvinngari233.github.io/nyotadeck/" />
-    <meta property="og:title" content="NyotaDeck" />
+    <meta name="apple-mobile-web-app-title" content="Study Flow" />
+    <link rel="canonical" href="https://delvinngari233.github.io/study-flow-delvin/" />
+    <meta property="og:title" content="Study Flow" />
     <meta property="og:description" content="Your private study space. Plan, track, and learn with AI assistance." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://delvinngari233.github.io/nyotadeck/" />
-    <meta property="og:image" content="https://delvinngari233.github.io/nyotadeck/icon-512.png" />
+    <meta property="og:url" content="https://delvinngari233.github.io/study-flow-delvin/" />
+    <meta property="og:image" content="https://delvinngari233.github.io/study-flow-delvin/icon-512.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="NyotaDeck" />
+    <meta name="twitter:title" content="Study Flow" />
     <meta name="twitter:description" content="Your private study space. Plan, track, and learn with AI assistance." />
-    <meta name="twitter:image" content="https://delvinngari233.github.io/nyotadeck/icon-512.png" />
+    <meta name="twitter:image" content="https://delvinngari233.github.io/study-flow-delvin/icon-512.png" />
     <!-- CSP handled by Vercel headers; meta tag removed for local dev script loading -->
     <link rel="stylesheet" href="fonts/fonts.css?v=2" />
-    <link rel="stylesheet" href="styles.css?v=14" />
-    <link rel="stylesheet" href="design-ref.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="design-ref.css?v=11" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -33,7 +33,7 @@
       <div class="auth-card">
         <div class="brand auth-brand">
           <div class="brand-mark"><span></span><span></span><span></span></div>
-          <span>NyotaDeck</span>
+          <span>Study Flow</span>
         </div>
         <p class="eyebrow">YOUR PRIVATE STUDY SPACE</p>
         <h1 id="authTitle">Welcome back</h1>
@@ -56,7 +56,7 @@
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-mark"><span></span><span></span><span></span></div>
-        <span>NyotaDeck</span>
+        <span>Study Flow</span>
       </div>
 
       <nav class="nav">
@@ -122,15 +122,15 @@
 
         <div class="card onboarding-card hidden" id="onboardingCard">
           <div class="card-heading"><h3>Get started</h3><span class="ai-badge">Setup</span></div>
-          <p class="onboarding-intro">A quick setup to make NyotaDeck useful today.</p>
+          <p class="onboarding-intro">A quick setup to make Study Flow useful today.</p>
           <div id="onboardingSteps" class="onboarding-steps"></div>
         </div>
 
         <div class="dashboard-grid">
           <div class="schedule-column">
             <div class="section-heading">
-              <h2>Todayâ€™s schedule</h2>
-              <button class="text-button" id="viewPlannerButton">View week <span>â†’</span></button>
+              <h2>TodayÃ¢â‚¬â„¢s schedule</h2>
+              <button class="text-button" id="viewPlannerButton">View week <span>Ã¢â€ â€™</span></button>
             </div>
             <div id="todaySchedule" class="session-list"></div>
           </div>
@@ -141,7 +141,7 @@
               <div id="nextUp"></div>
             </div>
             <div class="card">
-              <div class="card-heading"><h3>Courses & units</h3><button class="icon-button small" id="openSubjectsButton" aria-label="Manage courses and units">â€¢â€¢â€¢</button></div>
+              <div class="card-heading"><h3>Courses & units</h3><button class="icon-button small" id="openSubjectsButton" aria-label="Manage courses and units">Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢</button></div>
               <div id="subjectSummary" class="subject-summary"></div>
             </div>
             <div class="card" id="reviewSuggestionsCard">
@@ -167,20 +167,20 @@
         </div>
         <div class="streak-grid">
           <article class="card streak-card">
-            <span class="streak-icon" aria-hidden="true">ðŸ”¥</span>
+            <span class="streak-icon" aria-hidden="true">Ã°Å¸â€Â¥</span>
             <div><p class="eyebrow">CURRENT STREAK</p><strong id="currentStreak">0 days</strong><small id="currentStreakHint">Complete a study session to begin.</small></div>
           </article>
           <article class="card streak-card">
-            <span class="streak-icon best-streak-icon" aria-hidden="true">âœ¦</span>
+            <span class="streak-icon best-streak-icon" aria-hidden="true">Ã¢Å“Â¦</span>
             <div><p class="eyebrow">BEST STREAK</p><strong id="bestStreak">0 days</strong><small>Consecutive days with completed study.</small></div>
           </article>
         </div>
         <div class="progress-layout">
           <section class="card progress-calendar-card">
             <div class="card-heading progress-calendar-heading">
-              <button class="icon-button" id="previousProgressMonth" aria-label="Previous month">â€¹</button>
+              <button class="icon-button" id="previousProgressMonth" aria-label="Previous month">Ã¢â‚¬Â¹</button>
               <h2 id="progressMonthLabel"></h2>
-              <button class="icon-button" id="nextProgressMonth" aria-label="Next month">â€º</button>
+              <button class="icon-button" id="nextProgressMonth" aria-label="Next month">Ã¢â‚¬Âº</button>
             </div>
             <div class="calendar-weekdays" aria-hidden="true">
               <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
@@ -189,7 +189,7 @@
             <p class="calendar-legend"><span></span> Completed study activity</p>
             <div class="progress-day-detail">
               <div><h3 id="progressSelectedDate"></h3><p id="progressSelectedSummary"></p></div>
-              <button class="text-button" id="viewProgressDayButton">View day <span>â†’</span></button>
+              <button class="text-button" id="viewProgressDayButton">View day <span>Ã¢â€ â€™</span></button>
               <ul id="progressDayTopics"></ul>
             </div>
           </section>
@@ -273,14 +273,14 @@
               </div>
               <div class="timer-controls">
                 <button class="secondary-button" id="resetTimer">Reset</button>
-                <button class="primary-button" id="toggleTimer"><span id="timerButtonIcon">â–¶</span><span id="timerButtonText">Start focus</span></button>
+                <button class="primary-button" id="toggleTimer"><span id="timerButtonIcon">Ã¢â€“Â¶</span><span id="timerButtonText">Start focus</span></button>
               </div>
             </div>
           </div>
 
           <aside class="study-sidebar">
             <div class="card study-plan-card">
-              <div class="card-heading"><h3>Todayâ€™s focus</h3><span class="live-dot"></span></div>
+              <div class="card-heading"><h3>TodayÃ¢â‚¬â„¢s focus</h3><span class="live-dot"></span></div>
               <div id="studyFocusContent"></div>
             </div>
             <div class="card study-notes-card">
@@ -290,7 +290,7 @@
               <input class="hidden" type="file" id="studyNoteUpload" accept=".txt,.md,.pdf,.doc,.docx,.ppt,.pptx,.jpg,.png" multiple />
             </div>
             <section class="card study-ai-card" aria-labelledby="studyAIHeading">
-              <div class="card-heading"><h3 id="studyAIHeading">NyotaDeck AI tutor</h3><span class="ai-badge">AI</span></div>
+              <div class="card-heading"><h3 id="studyAIHeading">Study Flow AI tutor</h3><span class="ai-badge">AI</span></div>
               <p class="ai-privacy-note">Uses the selected course and focus topic only. Add any note excerpt you want help with to your message.</p>
               <label class="ai-mode-label" for="aiStudyMode">Help me</label>
               <select id="aiStudyMode" class="ai-mode-select">
@@ -309,13 +309,13 @@
                 </select>
               </div>
               <div class="ai-chat-messages" id="aiChatMessages" role="log" aria-live="polite">
-                <div class="ai-message assistant">Hi! Pick a course and tell me what youâ€™re working on. Iâ€™ll help you learn it step by step.</div>
+                <div class="ai-message assistant">Hi! Pick a course and tell me what youÃ¢â‚¬â„¢re working on. IÃ¢â‚¬â„¢ll help you learn it step by step.</div>
               </div>
               <p class="ai-status" id="aiTutorStatus" role="status"></p>
               <form class="ai-chat-form" id="aiChatForm">
                 <label class="hidden" for="aiPrompt">Your study question</label>
                 <textarea id="aiPrompt" rows="3" maxlength="4000" placeholder="Ask a question or describe what you want to practice..." required></textarea>
-                <button class="primary-button" id="askAIButton" type="submit">Ask NyotaDeck AI</button>
+                <button class="primary-button" id="askAIButton" type="submit">Ask Study Flow AI</button>
               </form>
             </section>
           </aside>
@@ -329,7 +329,7 @@
           <div><p class="eyebrow">PERSONALIZED PLANNER</p><h2 id="availabilityModalTitle">When are you available to study?</h2></div>
           <button class="icon-button" id="closeAvailabilityModal" aria-label="Close availability">X</button>
         </div>
-        <p class="availability-intro">Choose the days and time windows that work for you. Weâ€™ll save one plan for this week and avoid replacing it unless you ask.</p>
+        <p class="availability-intro">Choose the days and time windows that work for you. WeÃ¢â‚¬â„¢ll save one plan for this week and avoid replacing it unless you ask.</p>
         <form id="availabilityForm">
           <div class="availability-list">
             <div class="availability-row"><label class="availability-day"><input type="checkbox" data-availability-enabled value="1" /><span>Monday</span></label><input type="time" data-availability-start="1" value="16:00" aria-label="Monday availability starts" disabled /><input type="time" data-availability-end="1" value="20:00" aria-label="Monday availability ends" disabled /></div>
@@ -360,7 +360,7 @@
       <div class="modal" role="dialog" aria-modal="true">
         <div class="modal-header">
           <div><p class="eyebrow" id="modalEyebrow">STUDY SESSION</p><h2 id="modalTitle">Add study session</h2></div>
-          <button class="icon-button" id="closeModal" aria-label="Close">Ã—</button>
+          <button class="icon-button" id="closeModal" aria-label="Close">Ãƒâ€”</button>
         </div>
         <form id="sessionForm">
           <input type="hidden" id="sessionId" />
@@ -377,7 +377,7 @@
             <label>Chapters covered<input type="number" id="sessionChaptersCovered" min="0" max="1000" step="0.5" value="0" /></label>
           </div>
           <p class="progress-input-note">Enter what you actually read or covered; these totals count after you mark the session complete.</p>
-          <label>What should you study?<input type="text" id="sessionTopic" placeholder="e.g. Chapter 4 â€” Integration by parts" required /></label>
+          <label>What should you study?<input type="text" id="sessionTopic" placeholder="e.g. Chapter 4 Ã¢â‚¬â€ Integration by parts" required /></label>
           <label>Notes<textarea id="sessionNotes" rows="3" placeholder="Add an assignment, chapter, or anything you need to remember"></textarea></label>
           <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button" id="saveSessionButton">Save session</button></div>
         </form>
@@ -452,7 +452,7 @@
           <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
             <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Encryption & Security</legend>
             <div id="encryptionStatus" style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px;">
-              <span id="encryptionIcon" style="font-size:16px;">ðŸ”’</span>
+              <span id="encryptionIcon" style="font-size:16px;">Ã°Å¸â€â€™</span>
               <span id="encryptionText" style="color:var(--primary); font-weight:600;">End-to-end encryption active</span>
               <span style="flex:1;"></span>
               <span style="font-size:10px; color:var(--muted);">AES-256-GCM</span>
@@ -476,7 +476,7 @@
           </fieldset>
           <fieldset style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
             <legend style="font-size:11px; font-weight:800; color:#697183; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Mobile app</legend>
-            <p id="installAppStatusText" style="margin:0 0 8px; font-size:12px; color:var(--muted);">Install NyotaDeck on your phone or desktop for a full-screen app experience.</p>
+            <p id="installAppStatusText" style="margin:0 0 8px; font-size:12px; color:var(--muted);">Install Study Flow on your phone or desktop for a full-screen app experience.</p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="secondary-button" id="installAppBtn" style="flex:1;" disabled>Install app</button>
             </div>
@@ -528,11 +528,11 @@
     </div>
 
     <div class="toast hidden" id="toast"></div>
-    <button class="local-mode-chip hidden" id="localModeChip" type="button" title="Cloud sync is offline. Click to try reconnecting.">Local mode â€” retry cloud sync</button>
+    <button class="local-mode-chip hidden" id="localModeChip" type="button" title="Cloud sync is offline. Click to try reconnecting.">Local mode Ã¢â‚¬â€ retry cloud sync</button>
     <script src="supabase-js.js?v=12"></script>
     <script src="supabase-config.js"></script>
     <script src="studyflow-utils.js"></script>
-    <script src="app.js?v=14"></script>
+    <script src="app.js?v=15"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {

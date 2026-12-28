@@ -1,6 +1,6 @@
 {
-  "name": "NyotaDeck",
-  "short_name": "NyotaDeck",
+  "name": "Study Flow",
+  "short_name": "Study Flow",
   "description": "Your private study planner. Plan sessions, track progress, organize courses, and get AI-powered study help.",
   "start_url": "./",
   "scope": "./",

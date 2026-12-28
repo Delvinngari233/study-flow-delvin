@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://delvinngari233.github.io/nyotadeck/sitemap.xml
+Sitemap: https://delvinngari233.github.io/study-flow-delvin/sitemap.xml
